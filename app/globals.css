@@ -1113,6 +1113,11 @@ button {
   pointer-events: auto;
 }
 
+.foot-credit b {
+  color: var(--gold);
+  font-weight: 600;
+}
+
 /* ---------- gift card ---------- */
 
 .gift-card {

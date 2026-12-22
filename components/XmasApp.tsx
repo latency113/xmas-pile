@@ -200,6 +200,9 @@ export function XmasApp() {
       {!pending ? (
         <footer className="foot">
           <span>คลิกของขวัญเพื่ออ่านข้อความ · คลิกต้นไม้หรือซานต้าเพื่อเล่นลูกเล่น</span>
+          <span className="foot-credit">
+            Developed by <b>khan.nn03</b>
+          </span>
         </footer>
       ) : null}
 
