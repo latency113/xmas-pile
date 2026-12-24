@@ -883,6 +883,56 @@ button {
   translate: 0 -2px;
 }
 
+.gift-tree svg {
+  transform-origin: 50% 0;
+}
+
+.tree-sway.is-shaking-a .gift-tree svg {
+  animation: ornament-sway-a 0.72s ease-out;
+}
+
+.tree-sway.is-shaking-b .gift-tree svg {
+  animation: ornament-sway-b 0.72s ease-out;
+}
+
+@keyframes ornament-sway-a {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(10deg);
+  }
+  42% {
+    transform: rotate(-8deg);
+  }
+  64% {
+    transform: rotate(5deg);
+  }
+  82% {
+    transform: rotate(-2.5deg);
+  }
+}
+
+@keyframes ornament-sway-b {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(-10deg);
+  }
+  42% {
+    transform: rotate(8deg);
+  }
+  64% {
+    transform: rotate(-5deg);
+  }
+  82% {
+    transform: rotate(2.5deg);
+  }
+}
+
 @keyframes ornament-in {
   0% {
     opacity: 0;
@@ -1635,6 +1685,8 @@ button {
   .santa-bob,
   .santa-cheer,
   .tree-sway,
+  .tree-sway.is-shaking-a .gift-tree svg,
+  .tree-sway.is-shaking-b .gift-tree svg,
   .burst-dot,
   .deer-legs-a,
   .deer-legs-mid,

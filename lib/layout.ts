@@ -163,8 +163,8 @@ export function dropTargetAt(px: number, py: number, box: SceneBox): DropSpot | 
     const cellX = (tx / tree.width) * TREE_W;
     const cellY = (ty / tree.height) * TREE_H;
     const row = Math.floor(cellY);
-    const half = treeHalfAt(row);
-    if (row >= 15 && row <= 87 && half >= 2 && Math.abs(cellX - TREE_CENTER) <= half + 1.2) {
+    const half = row === 89 ? treeHalfAt(88) : treeHalfAt(row);
+    if (row >= 12 && row <= 89 && half >= 1 && Math.abs(cellX - TREE_CENTER) <= half + 2) {
       return {
         place: 'tree',
         x: round2((tx / tree.width) * 100),
