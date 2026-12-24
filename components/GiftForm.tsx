@@ -1,8 +1,16 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { GiftSprite } from './GiftSprite';
-import { GIFT_KINDS, GIFT_LABELS, type GiftDraft, type GiftKind } from '@/lib/types';
+import {
+  GIFT_CATEGORIES,
+  GIFT_KINDS,
+  GIFT_KIND_CATEGORY,
+  GIFT_LABELS,
+  type GiftCategory,
+  type GiftDraft,
+  type GiftKind,
+} from '@/lib/types';
 import { getSavedName, saveName } from '@/lib/store';
 
 type Props = {
@@ -13,9 +21,18 @@ type Props = {
 export function GiftForm({ onClose, onSubmit }: Props) {
   const [giver, setGiver] = useState('');
   const [kind, setKind] = useState<GiftKind>('box');
+  const [category, setCategory] = useState<GiftCategory>('all');
   const [message, setMessage] = useState('');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const visibleKinds = useMemo(
+    () =>
+      category === 'all'
+        ? GIFT_KINDS
+        : GIFT_KINDS.filter((option) => GIFT_KIND_CATEGORY[option] === category),
+    [category],
+  );
 
   useEffect(() => {
     setGiver(getSavedName());
@@ -95,20 +112,47 @@ export function GiftForm({ onClose, onSubmit }: Props) {
           </div>
 
           <div className="field">
-            <span className="field-label">ของขวัญ</span>
-            <div className="picker" role="group" aria-label="เลือกของขวัญ">
-              {GIFT_KINDS.map((option) => (
+            <div className="picker-head">
+              <span id="gift-kind-label" className="field-label">
+                ของขวัญ ({GIFT_KINDS.length} แบบ)
+              </span>
+              <span className="picker-selected" aria-live="polite">
+                <GiftSprite kind={kind} />
+                <span>{GIFT_LABELS[kind]}</span>
+              </span>
+            </div>
+
+            <div className="picker-tabs" role="tablist" aria-label="หมวดหมู่ของขวัญ">
+              {GIFT_CATEGORIES.map((tab) => (
                 <button
-                  key={option}
+                  key={tab.id}
                   type="button"
-                  className="pick"
-                  aria-pressed={kind === option}
-                  onClick={() => setKind(option)}
+                  role="tab"
+                  className="picker-tab"
+                  aria-selected={category === tab.id}
+                  onClick={() => setCategory(tab.id)}
                 >
-                  <GiftSprite kind={option} />
-                  <span>{GIFT_LABELS[option]}</span>
+                  {tab.label}
                 </button>
               ))}
+            </div>
+
+            <div className="picker-scroll">
+              <div className="picker" role="radiogroup" aria-labelledby="gift-kind-label">
+                {visibleKinds.map((option) => (
+                  <button
+                    key={option}
+                    type="button"
+                    role="radio"
+                    className="pick"
+                    aria-checked={kind === option}
+                    onClick={() => setKind(option)}
+                  >
+                    <GiftSprite kind={option} />
+                    <span>{GIFT_LABELS[option]}</span>
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
 
